@@ -110,75 +110,82 @@ class _HomePageState extends State<HomePage> {
                     color: CommonColor.whiteColor,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: _controller.searchResults.isEmpty
-                      ?
-                  Container(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const CircularProgressIndicator(
-                          color: CommonColor.primaryColor,
-                          strokeWidth: 2,
-                        ),
-                        const SizedBox(height: 12),
-                        TextWidget(
-                          text: 'Searching...',
-                          fontSize: 14,
-                          color: Colors.grey[600],
-                          fontFamily: AppDetails.interMedium,
-                        ),
-                      ],
-                    ),
-                  )
-                      :
-                  ListView.separated(
-                    shrinkWrap: true,
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    itemCount: _controller.searchResults.length,
-                    separatorBuilder: (context, index) =>
-                        Divider(height: 1, color: Colors.grey[200]),
-                    itemBuilder: (context, index) {
-                      final result = _controller.searchResults[index];
-                      return ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor:
-                          CommonColor.primaryColor.withOpacity(0.1),
-                          child: Icon(
-                            _getIconForSearchType(result.searchArray.type),
-                            color: CommonColor.primaryColor,
-                            size: 20,
+                  child:
+                      _controller.searchResults.isEmpty
+                          ? Container(
+                            padding: const EdgeInsets.all(24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const CircularProgressIndicator(
+                                  color: CommonColor.primaryColor,
+                                  strokeWidth: 2,
+                                ),
+                                const SizedBox(height: 12),
+                                TextWidget(
+                                  text: 'Searching...',
+                                  fontSize: 14,
+                                  color: Colors.grey[600],
+                                  fontFamily: AppDetails.interMedium,
+                                ),
+                              ],
+                            ),
+                          )
+                          : ListView.separated(
+                            shrinkWrap: true,
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            itemCount: _controller.searchResults.length,
+                            separatorBuilder:
+                                (context, index) =>
+                                    Divider(height: 1, color: Colors.grey[200]),
+                            itemBuilder: (context, index) {
+                              final result = _controller.searchResults[index];
+                              return ListTile(
+                                leading: CircleAvatar(
+                                  backgroundColor: CommonColor.primaryColor
+                                      .withOpacity(0.1),
+                                  child: Icon(
+                                    _getIconForSearchType(
+                                      result.searchArray.type,
+                                    ),
+                                    color: CommonColor.primaryColor,
+                                    size: 20,
+                                  ),
+                                ),
+                                title: Text(
+                                  result.valueToDisplay,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                subtitle:
+                                    result.address
+                                            .getLocationString()
+                                            .isNotEmpty
+                                        ? Text(
+                                          result.address.getLocationString(),
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.grey[600],
+                                          ),
+                                        )
+                                        : null,
+                                trailing: Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 14,
+                                  color: Colors.grey[400],
+                                ),
+                                onTap:
+                                    () => _controller.onSearchResultSelected(
+                                      result,
+                                    ),
+                              );
+                            },
                           ),
-                        ),
-                        title: Text(
-                          result.valueToDisplay,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
-                          ),
-                        ),
-                        subtitle: result.address.getLocationString().isNotEmpty
-                            ? Text(
-                          result.address.getLocationString(),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey[600],
-                          ),
-                        )
-                            : null,
-                        trailing: Icon(
-                          Icons.arrow_forward_ios,
-                          size: 14,
-                          color: Colors.grey[400],
-                        ),
-                        onTap: () => _controller.onSearchResultSelected(result),
-                      );
-                    },
-                  ),
                 ),
               ),
             ),
-
         ],
       ),
     );
@@ -304,83 +311,84 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 12),
           (_controller.isSearchActive && !_controller.isLoadingHotels)
               ? Row(
-            children: [
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
-                        blurRadius: 6,
-                        spreadRadius: 1,
-                        offset: const Offset(0, 3),
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
                       ),
-                    ],
-                    color: CommonColor.whiteColor,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.calendar_today,
-                            size: 16,
-                            color: CommonColor.primaryColor,
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 6,
+                            spreadRadius: 1,
+                            offset: const Offset(0, 3),
                           ),
-                          const SizedBox(width: 8),
-                          TextWidget(
-                            text:
-                            '${_controller.checkInDate.day}/${_controller.checkInDate.month} - ${_controller.checkOutDate.day}/${_controller.checkOutDate.month}',
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            fontFamily: AppDetails.interSemiBold,
+                        ],
+                        color: CommonColor.whiteColor,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.calendar_today,
+                                size: 16,
+                                color: CommonColor.primaryColor,
+                              ),
+                              const SizedBox(width: 8),
+                              TextWidget(
+                                text:
+                                    '${_controller.checkInDate.day}/${_controller.checkInDate.month} - ${_controller.checkOutDate.day}/${_controller.checkOutDate.month}',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: AppDetails.interSemiBold,
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.people,
+                                size: 16,
+                                color: CommonColor.primaryColor,
+                              ),
+                              const SizedBox(width: 4),
+                              TextWidget(
+                                text:
+                                    '${_controller.rooms} Room, ${_controller.adults} Adults',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: AppDetails.interMedium,
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.people,
-                            size: 16,
-                            color: CommonColor.primaryColor,
-                          ),
-                          const SizedBox(width: 4),
-                          TextWidget(
-                            text:
-                            '${_controller.rooms} Room, ${_controller.adults} Adults',
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            fontFamily: AppDetails.interMedium,
-                          ),
-                        ],
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              IconButton(
-                padding: EdgeInsets.zero,
-                icon: const Icon(Icons.tune),
-                onPressed: _showSearchFiltersDialog,
-                style: IconButton.styleFrom(
-                  backgroundColor: CommonColor.primaryColor,
-                  foregroundColor: CommonColor.whiteColor,
-                ),
-              ),
-            ],
-          )
+                  const SizedBox(width: 8),
+                  IconButton(
+                    padding: EdgeInsets.zero,
+                    icon: const Icon(Icons.tune),
+                    onPressed: _showSearchFiltersDialog,
+                    style: IconButton.styleFrom(
+                      backgroundColor: CommonColor.primaryColor,
+                      foregroundColor: CommonColor.whiteColor,
+                    ),
+                  ),
+                ],
+              )
               : const SizedBox(),
         ],
       ),
     );
   }
+
   IconData _getIconForSearchType(String type) {
     switch (type) {
       case 'hotelIdSearch':
@@ -471,8 +479,7 @@ class _HomePageState extends State<HomePage> {
                 size: 18,
               ),
             ),
-            onPressed: () {
-            },
+            onPressed: () {},
           ),
         ),
         Container(
