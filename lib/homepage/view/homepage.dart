@@ -628,7 +628,6 @@ class _HomePageState extends State<HomePage> {
                     title: 'Edit Profile',
                     onTap: () {
                       Navigator.pop(context);
-                      // Navigate to edit profile
                     },
                   ),
                   SizedBox(height: 12),
@@ -637,7 +636,6 @@ class _HomePageState extends State<HomePage> {
                     title: 'My Bookings',
                     onTap: () {
                       Navigator.pop(context);
-                      // Navigate to bookings
                     },
                   ),
                   SizedBox(height: 12),
